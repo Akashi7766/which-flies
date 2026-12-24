@@ -6,4 +6,4 @@ A seesaw weight game. Two things hover over a seesaw: animals, food, vehicles, p
 
 `index.html` plus the item list in `items.js` — no build step. Open it locally or serve the folder.
 
-Art: [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0), pop-culture and space images via Wikipedia / Wikimedia Commons. Fictional weights marked ≈ are fan estimates.
+Art: [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0), landmark and space images via Wikimedia Commons. Fictional weights marked ≈ are fan estimates.
