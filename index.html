@@ -12,7 +12,7 @@
 <style>
 :root{--ink:#24163A;--sky:#7FD1FF;--grass:#5ED36A;--wood:#F2A93B;--pop:#FF4F7B;--sun:#FFD23F;--paper:#fff}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--sky);font-family:Fredoka,system-ui,sans-serif;color:var(--ink)}
+html,body{margin:0;background:var(--sky);font-family:Fredoka,system-ui,sans-serif;color:var(--ink)}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .sticker{background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink)}
 .outline{color:#fff;text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 7px 0 var(--ink)}
@@ -32,7 +32,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .pick{position:fixed;left:0;top:0;transform:translate(-50%,-100%);font:400 clamp(16px,2.2vw,22px) 'Lilita One';padding:7px 18px 9px;background:var(--pop);color:#fff;border:4px solid var(--ink);border-radius:999px;box-shadow:0 6px 0 var(--ink);cursor:pointer;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis;z-index:3;transition:box-shadow .08s,translate .08s}
 .pick:hover{translate:0 -3px;box-shadow:0 9px 0 var(--ink)}
 .pick:active,.pick.press{translate:0 4px;box-shadow:0 2px 0 var(--ink)}
-.demo #credit,.demo #skip{display:none!important}
+.demo #credit,.demo #skip,.demo #more{display:none!important}
 #cap{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);padding:10px 24px 12px;border-radius:14px;background:rgba(36,22,58,.85);color:#fff;font:600 clamp(18px,1.55vw,30px) Fredoka,sans-serif;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}
 #cap.on{opacity:1}
 #cap b{font:400 1.1em "Lilita One";color:var(--sun)}
@@ -63,6 +63,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .18s;z-index:5}
 #credit{position:fixed;left:12px;bottom:8px;font-size:11px;opacity:.75;z-index:1}
 #credit a{color:inherit}
+/* the text under the game: scrolls up over the fixed game (its layers go up to 6) */
+#more{position:relative;z-index:7;margin-top:100vh;padding:30px 22px 48px;background:#FFF7E8;border-top:4px solid var(--ink);font-size:17px;line-height:1.6}
+#more>*{max-width:680px;margin-left:auto;margin-right:auto}
+#more h2{font:400 26px 'Lilita One';margin-top:1.1em;margin-bottom:.3em}
+#more li{margin:.35em 0}
+#more a{color:#C2410C}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -102,17 +109,37 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </div>
 
 <div id="fade"></div>
-<div id="credit">Art: <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a> (CC-BY 4.0) · <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a> · Wikipedia · <a href="about.html">About &amp; how to play</a> · <a href="/privacy.html">Privacy</a></div>
+<div id="credit">Art: <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a> (CC-BY 4.0) · Wikipedia · <a href="#more">How to play</a> · <a href="/privacy.html">Privacy</a></div>
+
+<main id="more">
+  <h2>How to play</h2>
+  <ol>
+    <li>Two things hover over a seesaw. Read both names.</li>
+    <li>Tap the one you think is <b>lighter</b>, or press ← or → on a keyboard.</li>
+    <li>The heavy one slams down and the light one gets launched. Pick right and the distance is added to your total. Pick wrong and your streak goes back to zero, but you keep your total.</li>
+  </ol>
+  <h2>How far does it fly?</h2>
+  <p>Only the difference in weight counts. If one side is twice as heavy, the other flies about 64 metres. At 100 times heavier it clears almost 5 km, and at a million times heavier it gets nearly a third of the way to the Moon. A real seesaw can't do that, of course.</p>
+  <h2>What can come up</h2>
+  <p>Over 1,200 things: animals, food, vehicles, buildings, film and game characters, moons, planets, stars and black holes. At least half the rounds are close calls, where one side is no more than about 20 times heavier than the other.</p>
+  <h2>Where the weights come from</h2>
+  <p>Everyday things use typical weights, and space objects use their measured mass. Most made-up characters have no official weight, so theirs are fan estimates, marked with ≈.</p>
+  <h2>Tips</h2>
+  <ul>
+    <li>Size is a trap. A big balloon is lighter than a small rock, so think about what it's made of.</li>
+    <li>Animals are mostly water, so they weigh about as much as the same amount of water.</li>
+    <li>If both look the same size, go for the one made of lighter stuff.</li>
+  </ul>
+  <p><a href="about.html">More about the game</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/">More of my projects</a></p>
+</main>
 
 <script src="items.js"></script>
 <script>
 // ---------- assets ----------
 const TW = c => `https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${c}.svg`;
-const PK = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 const WIKI = 'https://upload.wikimedia.org/wikipedia/';
 const THUMB = 'https://thumb.wikimedia.org/wikipedia/';
 
-const poke = (n, kg, id) => ({n, kg, src: PK(id)});
 const thing = (n, kg, code) => ({n, kg, src: TW(code)});
 const pop = (n, kg, src, o = {}) => ({n, kg, src, est: true, ...o});
 const C = p => THUMB + 'commons/thumb/' + p;   // NASA / ESA images on Wikimedia Commons
@@ -159,14 +186,6 @@ const SPACE = {
 };
 
 const BASE_ITEMS = [
-  // Pokémon — official Pokédex weights
-  poke('Pikachu', 6, 25), poke('Snorlax', 460, 143), poke('Charizard', 90.5, 6), poke('Jigglypuff', 5.5, 39),
-  poke('Gengar', 40.5, 94), poke('Onix', 210, 95), poke('Mewtwo', 122, 150), poke('Eevee', 6.5, 133),
-  poke('Gastly', 0.1, 92), poke('Groudon', 950, 383), poke('Celesteela', 999.9, 797), poke('Bulbasaur', 6.9, 1),
-  poke('Squirtle', 9, 7), poke('Psyduck', 19.6, 54), poke('Magikarp', 10, 129), poke('Gyarados', 235, 130),
-  poke('Wailord', 398, 321), poke('Diglett', 0.8, 50), poke('Lucario', 54, 448), poke('Mew', 4, 151),
-  poke('Dragonite', 210, 149), poke('Steelix', 400, 208), poke('Metagross', 550, 376), poke('Cosmog', 0.1, 789),
-  poke('Togepi', 1.5, 175), poke('Lapras', 220, 131), poke('Machamp', 130, 68), poke('Rowlet', 1.5, 722),
   // everyday things
   thing('A feather', 0.001, '1fab6'), thing('An elephant', 6000, '1f418'), thing('A blue whale', 150000, '1f40b'),
   thing('A banana', 0.12, '1f34c'), thing('A watermelon', 9, '1f349'), thing('A car', 1500, '1f697'),
@@ -286,20 +305,6 @@ const BASE_ITEMS = [
   pop('Nyan Cat', 4, WIKI + 'en/e/ed/Nyan_cat_250px_frame.PNG', {card: true}),
   pop('Doge', 14, THUMB + 'commons/thumb/b/be/Doge_meme_example.jpg/330px-Doge_meme_example.jpg', {card: true}),
   pop('A Tamagotchi', 0.05, THUMB + 'commons/thumb/f/f2/Tamagotchi_0124_ubt.jpeg/330px-Tamagotchi_0124_ubt.jpeg', {card: true, est: false}),
-  // more Pokémon (weights checked against PokéAPI)
-  poke('Wobbuffet', 28.5, 202), poke('Ditto', 4, 132), poke('Meowth', 4.2, 52), poke('Slowpoke', 36, 79),
-  poke('Vulpix', 9.9, 37), poke('Ninetales', 19.9, 38), poke('Arcanine', 155, 59), poke('Alakazam', 48, 65),
-  poke('Golem', 300, 76), poke('Cubone', 6.5, 104), poke('Chansey', 34.6, 113), poke('Kangaskhan', 80, 115),
-  poke('Scyther', 56, 123), poke('Lugia', 216, 249), poke('Ho-Oh', 199, 250), poke('Kyogre', 352, 382),
-  poke('Rayquaza', 206.5, 384), poke('Giratina', 750, 487), poke('Dialga', 683, 483), poke('Palkia', 336, 484),
-  poke('Arceus', 320, 493), poke('Greninja', 40, 658), poke('Sylveon', 23.5, 700), poke('Mimikyu', 0.7, 778),
-  poke('Pichu', 2, 172), poke('Torchic', 2.5, 255), poke('Mudkip', 7.6, 258), poke('Treecko', 5, 252),
-  poke('Piplup', 5.2, 393), poke('Chimchar', 6.2, 390), poke('Turtwig', 10.2, 387), poke('Garchomp', 95, 445),
-  poke('Tyranitar', 202, 248), poke('Blastoise', 85.5, 9), poke('Venusaur', 100, 3), poke('Clefairy', 7.5, 35),
-  poke('Zubat', 7.5, 41), poke('Geodude', 20, 74), poke('Vaporeon', 29, 134), poke('Jolteon', 24.5, 135),
-  poke('Flareon', 25, 136), poke('Umbreon', 27, 197), poke('Espeon', 26.5, 196), poke('Sobble', 4, 816),
-  poke('Scorbunny', 4.5, 813), poke('Grookey', 5, 810), poke('Eternatus', 950, 890), poke('Guzzlord', 888, 799),
-  poke('Articuno', 55.4, 144), poke('Zapdos', 52.6, 145), poke('Moltres', 60, 146), poke('Dratini', 3.3, 147), poke('Darkrai', 50.5, 491),
   // more everyday things
   thing('A duck', 1.2, '1f986'), thing('An octopus', 15, '1f419'), thing('A shark', 1000, '1f988'), thing('A crocodile', 500, '1f40a'),
   thing('A rhino', 2300, '1f98f'), thing('A lion', 190, '1f981'), thing('A tiger', 220, '1f405'), thing('A pig', 100, '1f416'),
@@ -339,9 +344,9 @@ const BASE_ITEMS = [
 const ITEMS = [];
 for (const it of [...EXTRA, ...BASE_ITEMS]) if (!ITEMS.some(o => o.n === it.n)) ITEMS.push(it);
 const SPACE_SRC = new Set(Object.values(SPACE));
-for (const it of ITEMS) it.cat ||= it.src.includes('PokeAPI') ? 'poke' : it.src.includes('twemoji') ? 'thing' : SPACE_SRC.has(it.src) ? 'real' : 'pop';
+for (const it of ITEMS) it.cat ||= it.src.includes('twemoji') ? 'thing' : SPACE_SRC.has(it.src) ? 'real' : 'pop';
 const BY_CAT = {}; for (const it of ITEMS) (BY_CAT[it.cat] ||= []).push(it);
-const CAT_ODDS = [['thing', 0.28], ['pop', 0.28], ['poke', 0.17], ['real', 0.13], ['huge', 0.14]];   // so no one kind takes over
+const CAT_ODDS = [['thing', 0.36], ['pop', 0.32], ['real', 0.16], ['huge', 0.16]];   // so no one kind takes over
 const randomItem = () => {
   let r = Math.random(), cat = 'thing';
   for (const [c, p] of CAT_ODDS) { if ((r -= p) < 0) { cat = c; break; } }
@@ -453,7 +458,7 @@ const PXD = 1600;           // screen pixels per decade of distance
 const STARS = Array.from({length: 160}, (_, i) => [rnd(i, 1), rnd(i, 2), 0.6 + rnd(i, 3) * 1.8]);
 function resize() {
   const dpr = Math.min(2, devicePixelRatio || 1);
-  W = innerWidth; H = innerHeight;
+  W = document.documentElement.clientWidth; H = innerHeight;   // clientWidth: leave the scrollbar out
   cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   G = H * 0.8; S = clamp(Math.min(W, H) * 0.18, 70, 135); L = Math.min(W * 0.82, 640);
   PX = W / 2; PY = G - 62;
@@ -539,6 +544,8 @@ $('pick1').onclick = () => choose(1);
 $('next').onclick = nextRound;
 $('skip').onclick = () => { if (fl) fl.t0 = performance.now() - fl.T; };
 addEventListener('keydown', e => {
+  if (scrollY > H / 2) return;                                             // reading the text below, not playing
+  if (e.key === ' ' && e.target === document.body) e.preventDefault();     // no jump to it mid-flight
   if (st === 'choose' && (e.key === 'ArrowLeft' || e.key === '1')) choose(0);
   if (st === 'choose' && (e.key === 'ArrowRight' || e.key === '2')) choose(1);
 });
@@ -796,7 +803,7 @@ newPair(); setUI(); requestAnimationFrame(frame);
 var demoSpeed = 1, cardDelay = 1150;
 if (new URLSearchParams(location.search).has('demo')) runDemo();
 async function runDemo() {
-  const SHOTS = [['A banana', 'The Hulk', 0.6], ['Kirby', 'Godzilla Earth', 0.55], ['Pikachu', 'TON 618, a monster black hole', 0.41]];
+  const SHOTS = [['A banana', 'The Hulk', 0.6], ['Kirby', 'Godzilla Earth', 0.55], ['A hedgehog', 'TON 618, a monster black hole', 0.41]];
   const HOVER = [2200, 800, 1500];
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   // plain captions that explain the game, one at a time
@@ -817,7 +824,7 @@ async function runDemo() {
   cap('Two things on a seesaw. Pick the lighter one.', 2300);
   for (let k = 0; k < shots.length; k++) {
     if (k) { newPair = () => show(shots[k]); nextRound(); await sleep(250); }
-    if (k === 2) cap('Pikachu vs the heaviest black hole we know of.', 2200);
+    if (k === 2) cap('A hedgehog vs the heaviest black hole we know of.', 2200);
     await sleep(HOVER[k]);
     demoSpeed = shots[k][2];
     const li = shots[k][0].kg < shots[k][1].kg ? 0 : 1, btn = $('pick' + li);
@@ -826,7 +833,7 @@ async function runDemo() {
     if (k === 0) cap('The heavy side slams down and throws the light one.', 3400);
     if (k === 1) cap('The farther it goes, the more the world changes.', 3800);
     if (k === 2) {
-      await sleep(1600); cap('Over 1,500 things to launch: Pokémon, pop culture, planets, galaxies.', 3600);
+      await sleep(1600); cap('Over 1,200 things to launch: animals, pop culture, planets, galaxies.', 3600);
       await sleep(3900); cap('Distances are wildly exaggerated. That\'s the point.', 2800);
     }
     while (!cardShown) await sleep(30);
